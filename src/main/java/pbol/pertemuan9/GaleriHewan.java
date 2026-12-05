@@ -36,6 +36,8 @@ public class GaleriHewan extends JFrame {
         // BorderLayout dengan jarak 10 piksel antarkomponen
         setLayout(new BorderLayout(10, 10));
 
+        // Memasang ikon pada jendela
+        aturIkonFrame();
         // Memasang menu bar di bagian atas jendela
         setJMenuBar(buatMenuBar());
         // Menaruh panel kartu hewan di tengah jendela
@@ -54,6 +56,17 @@ public class GaleriHewan extends JFrame {
         });
     }
 
+    // Method untuk memasang ikon jendela
+    private void aturIkonFrame() {
+        // Menunjuk file ikon di folder project
+        File fileIkon = new File("icon.png");
+        // Ikon hanya dipasang jika filenya ada agar tidak error
+        if (fileIkon.exists()) {
+            // Membaca gambar ikon lalu memasangnya ke jendela
+            setIconImage(new ImageIcon(fileIkon.getPath()).getImage());
+        }
+    }
+
     // Method untuk menyusun menu bar
     private JMenuBar buatMenuBar() {
         // Membuat wadah menu bar
@@ -61,14 +74,20 @@ public class GaleriHewan extends JFrame {
 
         // Membuat menu File
         JMenu menuFile = new JMenu("File");
+        // Menu File bisa dibuka dengan Alt+F
+        menuFile.setMnemonic(KeyEvent.VK_F);
 
         // Membuat item Sapa Semua Hewan
         JMenuItem itemSapaSemua = new JMenuItem("Sapa Semua Hewan");
+        // Shortcut Ctrl+S untuk item Sapa Semua Hewan
+        itemSapaSemua.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_S, InputEvent.CTRL_DOWN_MASK));
         // Saat diklik, tampilkan dialog sapa semua hewan
         itemSapaSemua.addActionListener(e -> sapaSemuaHewan());
 
         // Membuat item Keluar
         JMenuItem itemKeluar = new JMenuItem("Keluar");
+        // Shortcut Ctrl+Q untuk keluar
+        itemKeluar.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_Q, InputEvent.CTRL_DOWN_MASK));
         // Keluar memakai konfirmasi yang sama dengan tombol X
         itemKeluar.addActionListener(e -> konfirmasiKeluar());
 
@@ -81,9 +100,13 @@ public class GaleriHewan extends JFrame {
 
         // Membuat menu Bantuan
         JMenu menuBantuan = new JMenu("Bantuan");
+        // Menu Bantuan bisa dibuka dengan Alt+B
+        menuBantuan.setMnemonic(KeyEvent.VK_B);
 
         // Membuat item Cara Interaksi
         JMenuItem itemCaraInteraksi = new JMenuItem("Cara Interaksi");
+        // Shortcut F1 untuk membuka petunjuk
+        itemCaraInteraksi.setAccelerator(KeyStroke.getKeyStroke(KeyEvent.VK_F1, 0));
         // Saat diklik, tampilkan dialog petunjuk
         itemCaraInteraksi.addActionListener(e -> tampilkanPetunjuk());
         // Memasukkan item Cara Interaksi ke menu Bantuan
@@ -130,6 +153,8 @@ public class GaleriHewan extends JFrame {
         labelGambar.setBorder(new EmptyBorder(TEBAL_BORDER, TEBAL_BORDER, TEBAL_BORDER, TEBAL_BORDER));
         // Kursor berubah jadi tangan tanda gambar bisa diklik
         labelGambar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        // Tooltip petunjuk saat kursor diam di atas gambar
+        labelGambar.setToolTipText("Klik untuk menyapa " + namaHewan + ", klik kanan untuk menu lainnya");
 
         // Pembungkus agar gambar tetap 190x190 dan berada di tengah
         JPanel pembungkusGambar = new JPanel(new GridBagLayout());
@@ -144,6 +169,25 @@ public class GaleriHewan extends JFrame {
         labelSuara.setFont(labelSuara.getFont().deriveFont(Font.BOLD, 14f));
         // Menyimpan warna asli teks untuk dikembalikan nanti
         Color warnaAsli = labelSuara.getForeground();
+
+        // Membuat popup menu untuk klik kanan
+        JPopupMenu menuPopup = new JPopupMenu();
+        // Item popup untuk menyapa hewan ini
+        JMenuItem popupSapa = new JMenuItem("Sapa " + namaHewan);
+        // Menampilkan sapaan hewan ini saat item dipilih
+        popupSapa.addActionListener(e -> tampilkanSapaanHewan(namaHewan, sapaan));
+        // Item popup untuk menyapa semua hewan
+        JMenuItem popupSapaSemua = new JMenuItem("Sapa Semua Hewan");
+        // Menampilkan sapaan untuk semua hewan
+        popupSapaSemua.addActionListener(e -> tampilkanSapaanTerkirim());
+        // Memasukkan item sapa hewan ke popup
+        menuPopup.add(popupSapa);
+        // Garis pemisah antar item popup
+        menuPopup.addSeparator();
+        // Memasukkan item sapa semua ke popup
+        menuPopup.add(popupSapaSemua);
+        // Popup muncul saat gambar diklik kanan
+        labelGambar.setComponentPopupMenu(menuPopup);
 
         // MouseAdapter agar cukup menulis event yang dibutuhkan
         labelGambar.addMouseListener(new MouseAdapter() {
@@ -172,8 +216,11 @@ public class GaleriHewan extends JFrame {
             // Dipanggil saat gambar diklik
             @Override
             public void mouseClicked(MouseEvent e) {
-                // Menampilkan dialog sapaan hewan yang diklik
-                tampilkanSapaanHewan(namaHewan, sapaan);
+                // Hanya klik kiri yang menampilkan sapaan
+                if (SwingUtilities.isLeftMouseButton(e)) {
+                    // Menampilkan dialog sapaan hewan yang diklik
+                    tampilkanSapaanHewan(namaHewan, sapaan);
+                }
             }
         });
 
@@ -229,6 +276,8 @@ public class GaleriHewan extends JFrame {
         tombolSapa.setFont(tombolSapa.getFont().deriveFont(Font.BOLD));
         // Kursor tangan saat berada di atas tombol
         tombolSapa.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        // Tooltip penjelasan fungsi tombol
+        tombolSapa.setToolTipText("Kirim sapaan ke semua hewan sekaligus");
         // Saat diklik, tampilkan dialog Sapaan Terkirim
         tombolSapa.addActionListener(e -> tampilkanSapaanTerkirim());
         // Mengembalikan tombol yang sudah diatur
