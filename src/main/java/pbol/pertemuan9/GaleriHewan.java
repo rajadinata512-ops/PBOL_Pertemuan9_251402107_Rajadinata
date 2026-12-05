@@ -7,6 +7,8 @@ import javax.swing.*;
 import javax.swing.border.*;
 // Kelas AWT untuk layout, warna, font, kursor, dan gambar
 import java.awt.*;
+// Kelas event untuk menangani mouse, jendela, dan keyboard
+import java.awt.event.*;
 // Kelas File untuk mengecek keberadaan file gambar
 import java.io.File;
 
@@ -14,6 +16,12 @@ import java.io.File;
 public class GaleriHewan extends JFrame {
     // Ukuran gambar disimpan sekali agar mudah dipakai ulang
     private static final int UKURAN_GAMBAR = 190;
+
+    // Tebal border tetap agar gambar tidak bergeser saat disorot
+    private static final int TEBAL_BORDER = 3;
+
+    // Warna biru untuk efek sorotan saat hover
+    private static final Color WARNA_SOROT = new Color(0, 102, 255);
 
     // Constructor menyusun seluruh isi jendela
     public GaleriHewan() {
@@ -61,6 +69,10 @@ public class GaleriHewan extends JFrame {
 
         // Membuat label gambar dari nama file hewan
         JLabel labelGambar = buatLabelGambar(namaFile);
+        // Border kosong awal agar ukuran gambar tidak berubah saat hover
+        labelGambar.setBorder(new EmptyBorder(TEBAL_BORDER, TEBAL_BORDER, TEBAL_BORDER, TEBAL_BORDER));
+        // Kursor berubah jadi tangan tanda gambar bisa diklik
+        labelGambar.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 
         // Pembungkus agar gambar tetap 190x190 dan berada di tengah
         JPanel pembungkusGambar = new JPanel(new GridBagLayout());
@@ -73,6 +85,40 @@ public class GaleriHewan extends JFrame {
         JLabel labelSuara = new JLabel(suara, SwingConstants.CENTER);
         // Teks suara dibuat tebal ukuran 14
         labelSuara.setFont(labelSuara.getFont().deriveFont(Font.BOLD, 14f));
+        // Menyimpan warna asli teks untuk dikembalikan nanti
+        Color warnaAsli = labelSuara.getForeground();
+
+        // MouseAdapter agar cukup menulis event yang dibutuhkan
+        labelGambar.addMouseListener(new MouseAdapter() {
+            // Dipanggil saat kursor masuk ke gambar
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                // Memberi border biru pada gambar
+                labelGambar.setBorder(new LineBorder(WARNA_SOROT, TEBAL_BORDER));
+                // Teks suara ikut berubah biru
+                labelSuara.setForeground(WARNA_SOROT);
+                // Menambahkan tanda seru di akhir suara
+                labelSuara.setText(suara + "!");
+            }
+
+            // Dipanggil saat kursor keluar dari gambar
+            @Override
+            public void mouseExited(MouseEvent e) {
+                // Border dikembalikan ke kondisi awal tanpa warna
+                labelGambar.setBorder(new EmptyBorder(TEBAL_BORDER, TEBAL_BORDER, TEBAL_BORDER, TEBAL_BORDER));
+                // Warna teks dikembalikan seperti semula
+                labelSuara.setForeground(warnaAsli);
+                // Teks suara dikembalikan tanpa tanda seru
+                labelSuara.setText(suara);
+            }
+
+            // Dipanggil saat gambar diklik
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                // Menampilkan dialog sapaan hewan yang diklik
+                tampilkanSapaanHewan(namaHewan, sapaan);
+            }
+        });
 
         // Gambar ditaruh di tengah kartu
         kartu.add(pembungkusGambar, BorderLayout.CENTER);
@@ -116,6 +162,14 @@ public class GaleriHewan extends JFrame {
         label.setPreferredSize(new Dimension(UKURAN_GAMBAR, UKURAN_GAMBAR));
         // Mengembalikan label teks pengganti
         return label;
+    }
+
+    // Method dialog sapaan untuk satu hewan
+    private void tampilkanSapaanHewan(String namaHewan, String sapaan) {
+        // Menyusun pesan format <nama hewan> berkata: "<sapaan>"
+        String pesan = namaHewan + " berkata: \"" + sapaan + "\"";
+        // Menampilkan dialog berjudul Sapa <nama hewan>
+        JOptionPane.showMessageDialog(this, pesan, "Sapa " + namaHewan, JOptionPane.INFORMATION_MESSAGE);
     }
 
     // Titik awal program dijalankan
