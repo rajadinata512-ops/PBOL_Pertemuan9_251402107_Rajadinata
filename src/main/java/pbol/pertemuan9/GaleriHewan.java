@@ -31,15 +31,70 @@ public class GaleriHewan extends JFrame {
         setSize(750, 480);
         // Menempatkan jendela di tengah layar
         setLocationRelativeTo(null);
-        // Program berhenti saat tombol X ditekan
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        // Tombol X tidak langsung menutup karena harus konfirmasi dulu
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         // BorderLayout dengan jarak 10 piksel antarkomponen
         setLayout(new BorderLayout(10, 10));
 
+        // Memasang menu bar di bagian atas jendela
+        setJMenuBar(buatMenuBar());
         // Menaruh panel kartu hewan di tengah jendela
         add(buatPanelKartu(), BorderLayout.CENTER);
         // Menaruh tombol sapa di bagian bawah jendela
         add(buatTombolSapa(), BorderLayout.SOUTH);
+
+        // Mendengarkan event jendela untuk menangani tombol X
+        addWindowListener(new WindowAdapter() {
+            // Dipanggil saat tombol X ditekan
+            @Override
+            public void windowClosing(WindowEvent e) {
+                // Menampilkan konfirmasi sebelum program ditutup
+                konfirmasiKeluar();
+            }
+        });
+    }
+
+    // Method untuk menyusun menu bar
+    private JMenuBar buatMenuBar() {
+        // Membuat wadah menu bar
+        JMenuBar menuBar = new JMenuBar();
+
+        // Membuat menu File
+        JMenu menuFile = new JMenu("File");
+
+        // Membuat item Sapa Semua Hewan
+        JMenuItem itemSapaSemua = new JMenuItem("Sapa Semua Hewan");
+        // Saat diklik, tampilkan dialog sapa semua hewan
+        itemSapaSemua.addActionListener(e -> sapaSemuaHewan());
+
+        // Membuat item Keluar
+        JMenuItem itemKeluar = new JMenuItem("Keluar");
+        // Keluar memakai konfirmasi yang sama dengan tombol X
+        itemKeluar.addActionListener(e -> konfirmasiKeluar());
+
+        // Memasukkan item Sapa Semua Hewan ke menu File
+        menuFile.add(itemSapaSemua);
+        // Menambah garis pemisah sebelum item Keluar
+        menuFile.addSeparator();
+        // Memasukkan item Keluar ke menu File
+        menuFile.add(itemKeluar);
+
+        // Membuat menu Bantuan
+        JMenu menuBantuan = new JMenu("Bantuan");
+
+        // Membuat item Cara Interaksi
+        JMenuItem itemCaraInteraksi = new JMenuItem("Cara Interaksi");
+        // Saat diklik, tampilkan dialog petunjuk
+        itemCaraInteraksi.addActionListener(e -> tampilkanPetunjuk());
+        // Memasukkan item Cara Interaksi ke menu Bantuan
+        menuBantuan.add(itemCaraInteraksi);
+
+        // Menaruh menu File di sebelah kiri
+        menuBar.add(menuFile);
+        // Menaruh menu Bantuan setelah File
+        menuBar.add(menuBantuan);
+        // Mengembalikan menu bar yang sudah lengkap
+        return menuBar;
     }
 
     // Method untuk menyusun panel berisi tiga kartu hewan
@@ -188,12 +243,40 @@ public class GaleriHewan extends JFrame {
         JOptionPane.showMessageDialog(this, pesan, "Sapaan Terkirim", JOptionPane.INFORMATION_MESSAGE);
     }
 
+    // Method dialog untuk menu Sapa Semua Hewan
+    private void sapaSemuaHewan() {
+        // Menampilkan pesan dengan judul bawaan Message
+        JOptionPane.showMessageDialog(this, "Semua hewan senang disapa olehmu!");
+    }
+
     // Method dialog sapaan untuk satu hewan
     private void tampilkanSapaanHewan(String namaHewan, String sapaan) {
         // Menyusun pesan format <nama hewan> berkata: "<sapaan>"
         String pesan = namaHewan + " berkata: \"" + sapaan + "\"";
         // Menampilkan dialog berjudul Sapa <nama hewan>
         JOptionPane.showMessageDialog(this, pesan, "Sapa " + namaHewan, JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    // Method dialog untuk menu Cara Interaksi
+    private void tampilkanPetunjuk() {
+        // Tiga poin petunjuk, tiap poin di baris sendiri
+        String pesan = "• Arahkan kursor (hover) ke gambar hewan untuk efek sorotan.\n"
+                + "• Klik gambar hewan untuk menyapa masing-masing hewan.\n"
+                + "• Klik tombol 'Sapa Mereka!' di bagian bawah untuk menyapa semuanya.";
+        // Menampilkan dialog berjudul Petunjuk
+        JOptionPane.showMessageDialog(this, pesan, "Petunjuk", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    // Satu method konfirmasi keluar untuk tombol X dan menu Keluar
+    private void konfirmasiKeluar() {
+        // Menampilkan dialog Ya/Tidak dan menyimpan pilihan pengguna
+        int pilihan = JOptionPane.showConfirmDialog(this, "Kamu yakin gamau sapa mereka :(",
+                "Konfirmasi Keluar", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        // Program hanya berhenti jika pengguna memilih Ya
+        if (pilihan == JOptionPane.YES_OPTION) {
+            // Menghentikan program
+            System.exit(0);
+        }
     }
 
     // Titik awal program dijalankan
@@ -208,6 +291,10 @@ public class GaleriHewan extends JFrame {
             // Mencatat pesan kegagalan ke konsol
             System.err.println("Look and Feel sistem gagal dipakai: " + e.getMessage());
         }
+        // Tombol Yes diganti menjadi Ya
+        UIManager.put("OptionPane.yesButtonText", "Ya");
+        // Tombol No diganti menjadi Tidak
+        UIManager.put("OptionPane.noButtonText", "Tidak");
 
         // Menampilkan jendela lewat Event Dispatch Thread
         SwingUtilities.invokeLater(() -> new GaleriHewan().setVisible(true));
