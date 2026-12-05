@@ -38,6 +38,8 @@ public class GaleriHewan extends JFrame {
 
         // Menaruh panel kartu hewan di tengah jendela
         add(buatPanelKartu(), BorderLayout.CENTER);
+        // Menaruh tombol sapa di bagian bawah jendela
+        add(buatTombolSapa(), BorderLayout.SOUTH);
     }
 
     // Method untuk menyusun panel berisi tiga kartu hewan
@@ -162,6 +164,28 @@ public class GaleriHewan extends JFrame {
         label.setPreferredSize(new Dimension(UKURAN_GAMBAR, UKURAN_GAMBAR));
         // Mengembalikan label teks pengganti
         return label;
+    }
+
+    // Method untuk membuat tombol Sapa Mereka
+    private JButton buatTombolSapa() {
+        // Membuat tombol bertuliskan Sapa Mereka!
+        JButton tombolSapa = new JButton("Sapa Mereka!");
+        // Tulisan tombol dibuat tebal
+        tombolSapa.setFont(tombolSapa.getFont().deriveFont(Font.BOLD));
+        // Kursor tangan saat berada di atas tombol
+        tombolSapa.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        // Saat diklik, tampilkan dialog Sapaan Terkirim
+        tombolSapa.addActionListener(e -> tampilkanSapaanTerkirim());
+        // Mengembalikan tombol yang sudah diatur
+        return tombolSapa;
+    }
+
+    // Method dialog untuk tombol Sapa Mereka
+    private void tampilkanSapaanTerkirim() {
+        // Empat baris sapaan dipisah dengan \n
+        String pesan = "Halo teman-teman kecil!\nAnjing: Guk Guk!\nKucing: Meow Meow!\nHamster: Ciittt Cittt!";
+        // Menampilkan dialog berjudul Sapaan Terkirim
+        JOptionPane.showMessageDialog(this, pesan, "Sapaan Terkirim", JOptionPane.INFORMATION_MESSAGE);
     }
 
     // Method dialog sapaan untuk satu hewan
