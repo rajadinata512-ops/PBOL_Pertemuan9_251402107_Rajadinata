@@ -1,7 +1,8 @@
 # PBOL Pertemuan 9 – Galeri Hewan
 
-**Nama:** Rajadinata
-**NIM:** 251402107
+- **Nama:** Muhammad Rajadinata Nasution
+
+- **NIM:** 251402107
 
 Aplikasi Galeri Hewan berbasis `JFrame` (Java Swing) yang menampilkan tiga hewan (Anjing, Kucing, Hamster) beserta suaranya. Pengguna berinteraksi lewat menu bar, mouse (hover dan klik pada gambar), dan tombol.
 
@@ -14,14 +15,14 @@ PBOL_pertemuan9_251402107_Rajadinata/
 ├── dog.jpg, cat.jpg, hamster.jpg   ← gambar hewan
 ├── icon.png                        ← ikon jendela (telapak kaki kucing)
 ├── README.md
-└── src/main/java/pbol/pertemuan9/GaleriHewan.java
+└── src/main/java/pbol/pertemuan9/Soal1MRN.java
 ```
 
 ## Cara Menjalankan
 
-- **IntelliJ IDEA:** buka folder project (project Maven, Java 21), lalu Run `GaleriHewan`.
+- **IntelliJ IDEA:** buka folder project (project Maven, Java 21), lalu Run `Soal1MRN`.
 - **Terminal:** dari folder project jalankan
-  `java src/main/java/pbol/pertemuan9/GaleriHewan.java`
+  `java src/main/java/pbol/pertemuan9/Soal1MRN.java`
 
 Program dijalankan dengan folder project sebagai *working directory* agar file gambar ditemukan. Jika gambar tidak ada, kartu menampilkan teks pengganti `[nama file tidak ditemukan]` berlatar abu-abu tanpa error.
 

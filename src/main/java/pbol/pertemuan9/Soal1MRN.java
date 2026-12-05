@@ -13,7 +13,7 @@ import java.awt.event.*;
 import java.io.File;
 
 // Mewarisi JFrame agar class ini langsung menjadi jendela aplikasi
-public class GaleriHewan extends JFrame {
+public class Soal1MRN extends JFrame {
     // Ukuran gambar disimpan sekali agar mudah dipakai ulang
     private static final int UKURAN_GAMBAR = 190;
 
@@ -24,7 +24,7 @@ public class GaleriHewan extends JFrame {
     private static final Color WARNA_SOROT = new Color(0, 102, 255);
 
     // Constructor menyusun seluruh isi jendela
-    public GaleriHewan() {
+    public Soal1MRN() {
         // Memberi judul jendela sesuai ketentuan
         setTitle("Galeri Hewan");
         // Mengatur ukuran jendela 750 x 480 piksel
@@ -346,6 +346,6 @@ public class GaleriHewan extends JFrame {
         UIManager.put("OptionPane.noButtonText", "Tidak");
 
         // Menampilkan jendela lewat Event Dispatch Thread
-        SwingUtilities.invokeLater(() -> new GaleriHewan().setVisible(true));
+        SwingUtilities.invokeLater(() -> new Soal1MRN().setVisible(true));
     }
 }
